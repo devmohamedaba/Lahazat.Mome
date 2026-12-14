@@ -52,7 +52,7 @@ export function buildArticleGraph({ article = {}, url, site, orgName, title, des
       articleSection: article.category_ar || article.category || undefined,
       keywords: keywords.length ? keywords.join('، ') : undefined,
       isAccessibleForFree: true,
-      reviewedBy: reviewed ? { '@type': 'Person', name: article.reviewed_by } : undefined,
+      reviewedBy: reviewed ? { '@type': /^فريق|team/i.test(article.reviewed_by) ? 'Organization' : 'Person', name: article.reviewed_by } : undefined,
       lastReviewed: reviewed ? article.reviewed_at : undefined,
       citation: sources.length ? sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
     },
