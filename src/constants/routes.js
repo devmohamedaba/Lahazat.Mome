@@ -23,6 +23,8 @@ const ROUTES = {
 
   CONTACT: '/contact',
 
+  EDITORIAL_POLICY: '/editorial-policy',
+
   PRIVACY: '/privacy-policy',
 
   TERMS: '/terms-and-conditions',

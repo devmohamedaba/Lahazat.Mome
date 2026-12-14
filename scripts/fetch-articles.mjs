@@ -18,12 +18,42 @@ const OUT = path.resolve('public/articles.json')
 const GAS_PREFIX = 'https://script.google.com/macros/s/'
 const ATTEMPTS = 3
 
+const LOCAL_DIR = path.resolve('content/articles')
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-function write(articles, note = '') {
+// Articles that live in the repository (content/articles/*.json, same shape as the CMS rows).
+// They are always part of the build, so they survive a Google/Apps Script outage. A CMS article with the
+// same slug OVERRIDES the repository one, so editing from /admin keeps working.
+function readLocalArticles() {
+  if (!fs.existsSync(LOCAL_DIR)) return []
+  const now = Date.now()
+  const list = []
+  for (const file of fs.readdirSync(LOCAL_DIR).filter((name) => name.endsWith('.json')).sort()) {
+    try {
+      const row = JSON.parse(fs.readFileSync(path.join(LOCAL_DIR, file), 'utf8'))
+      if (row.status !== 'published') continue
+      if (row.published_at && Date.parse(row.published_at) > now) continue // scheduled for the future
+      list.push(toPublicArticle(row))
+    } catch (error) {
+      console.warn(`[cms] skipped content/articles/${file}: ${error.message}`)
+    }
+  }
+  return list
+}
+
+function mergeBySlug(local, remote) {
+  const map = new Map(local.map((article) => [article.slug, article]))
+  for (const article of remote) map.set(article.slug, article)
+  return [...map.values()]
+}
+
+function write(remoteArticles, note = '') {
+  const local = readLocalArticles()
+  const articles = mergeBySlug(local, remoteArticles)
   fs.mkdirSync(path.dirname(OUT), { recursive: true })
   fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), articles }))
-  console.log(`[cms] public/articles.json written with ${articles.length} article(s)${note}`)
+  console.log(`[cms] public/articles.json written with ${articles.length} article(s) (${local.length} from the repository, ${remoteArticles.length} from the CMS)${note}`)
 }
 
 // Hints for errors that retrying cannot fix: they are setup mistakes on the Google side.

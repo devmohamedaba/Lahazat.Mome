@@ -1,0 +1,612 @@
+{
+  "_readme": "One primary keyword per URL. Before writing a new article, search this file: if the keyword (or a close variant) already belongs to a published URL, update that URL instead of creating a new one. Statuses: published | planned | merged.",
+  "pages": {
+    "/book-consultation": "احجز جلستك",
+    "/services": "خدمات الاستشارات النفسية",
+    "/faq": "الأسئلة الشائعة",
+    "/about": "من نحن"
+  },
+  "articles": {
+    "what-is-psychotherapy": {
+      "keyword": "ما هو العلاج النفسي",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "published"
+    },
+    "cognitive-behavioral-therapy-cbt": {
+      "keyword": "العلاج المعرفي السلوكي",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "published"
+    },
+    "types-of-psychotherapy": {
+      "keyword": "أنواع العلاج النفسي",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "published"
+    },
+    "when-to-see-a-therapist": {
+      "keyword": "متى أحتاج إلى استشارة نفسية",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "published"
+    },
+    "how-to-choose-a-therapist": {
+      "keyword": "كيف أختار معالجا نفسيا",
+      "intent": "Commercial",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "planned"
+    },
+    "psychologist-vs-psychiatrist": {
+      "keyword": "الفرق بين الأخصائي النفسي والطبيب النفسي",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "planned"
+    },
+    "best-psychologist-criteria": {
+      "keyword": "أفضل أخصائي نفسي",
+      "intent": "Commercial",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "planned"
+    },
+    "therapy-session-cost": {
+      "keyword": "سعر جلسة علاج نفسي",
+      "intent": "Commercial",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "planned"
+    },
+    "first-therapy-session": {
+      "keyword": "الجلسة النفسية الأولى",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "planned"
+    },
+    "does-therapy-work": {
+      "keyword": "هل العلاج النفسي مفيد",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "planned"
+    },
+    "act-therapy": {
+      "keyword": "العلاج بالتقبل والالتزام",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "published"
+    },
+    "therapy-confidentiality": {
+      "keyword": "سرية الجلسات النفسية",
+      "intent": "Informational",
+      "segment": "العلاج والاستشارات النفسية",
+      "status": "published"
+    },
+    "understanding-anxiety": {
+      "keyword": "القلق النفسي",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "published"
+    },
+    "anxiety-symptoms": {
+      "keyword": "أعراض القلق",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "panic-attacks": {
+      "keyword": "نوبات الهلع",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "social-anxiety": {
+      "keyword": "القلق الاجتماعي",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "ways-to-reduce-anxiety": {
+      "keyword": "طرق التخفيف من القلق",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "breathing-exercises-anxiety": {
+      "keyword": "تمارين التنفس للقلق",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "exam-anxiety": {
+      "keyword": "قلق الامتحانات",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "health-anxiety": {
+      "keyword": "القلق الصحي",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "stress-management": {
+      "keyword": "إدارة الضغط النفسي",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "published"
+    },
+    "stress-symptoms": {
+      "keyword": "أعراض التوتر",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "published"
+    },
+    "work-stress": {
+      "keyword": "ضغوط العمل",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "published"
+    },
+    "burnout": {
+      "keyword": "الاحتراق الوظيفي",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "anxiety-vs-stress": {
+      "keyword": "الفرق بين القلق والتوتر",
+      "intent": "Informational",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "anxiety-therapy-with-specialist": {
+      "keyword": "علاج القلق عند أخصائي",
+      "intent": "Commercial",
+      "segment": "القلق والتوتر",
+      "status": "planned"
+    },
+    "depression-symptoms": {
+      "keyword": "أعراض الاكتئاب",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "sadness-vs-depression": {
+      "keyword": "الفرق بين الحزن والاكتئاب",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "mood-swings": {
+      "keyword": "تقلب المزاج",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "coping-with-sadness": {
+      "keyword": "كيف أتعامل مع الحزن",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "loss-of-motivation": {
+      "keyword": "فقدان الدافعية",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "published"
+    },
+    "seasonal-depression": {
+      "keyword": "الاكتئاب الموسمي",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "published"
+    },
+    "emotional-emptiness": {
+      "keyword": "الفراغ العاطفي",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "published"
+    },
+    "grief-and-loss": {
+      "keyword": "التعامل مع الفقد",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "mental-exhaustion": {
+      "keyword": "الإرهاق النفسي",
+      "intent": "Informational",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "depression-therapy-with-specialist": {
+      "keyword": "علاج الاكتئاب عند أخصائي",
+      "intent": "Commercial",
+      "segment": "المزاج والاكتئاب",
+      "status": "planned"
+    },
+    "healthy-relationships": {
+      "keyword": "العلاقات الصحية",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "published"
+    },
+    "marriage-problems": {
+      "keyword": "مشاكل الزواج",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "couple-communication": {
+      "keyword": "التواصل بين الزوجين",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "marital-disputes": {
+      "keyword": "الخلافات الزوجية",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "emotional-distance-in-marriage": {
+      "keyword": "الفتور العاطفي بين الزوجين",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "published"
+    },
+    "jealousy": {
+      "keyword": "الغيرة في العلاقة",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "published"
+    },
+    "rebuilding-trust": {
+      "keyword": "استعادة الثقة بين الزوجين",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "published"
+    },
+    "couples-counseling": {
+      "keyword": "استشارة زوجية",
+      "intent": "Commercial",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "online-couples-counseling": {
+      "keyword": "استشارة زوجية أونلاين",
+      "intent": "Commercial",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "premarital-readiness": {
+      "keyword": "الاستعداد النفسي للزواج",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "setting-boundaries-and-self-respect": {
+      "keyword": "وضع الحدود الصحية",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "published"
+    },
+    "toxic-relationships": {
+      "keyword": "العلاقات السامة",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "attachment-styles": {
+      "keyword": "أنماط التعلق",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "emotional-dependency": {
+      "keyword": "الاعتمادية العاطفية",
+      "intent": "Informational",
+      "segment": "العلاقات الزوجية",
+      "status": "planned"
+    },
+    "family-counseling": {
+      "keyword": "الإرشاد الأسري",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "published"
+    },
+    "online-family-consultation": {
+      "keyword": "استشارة أسرية أونلاين",
+      "intent": "Commercial",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "published"
+    },
+    "family-conflicts": {
+      "keyword": "مشاكل الأسرة",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "published"
+    },
+    "positive-parenting": {
+      "keyword": "التربية الإيجابية",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "parenting-without-yelling": {
+      "keyword": "تربية الأبناء بدون صراخ",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "talking-with-children": {
+      "keyword": "الحوار مع الأبناء",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "family-bonding": {
+      "keyword": "الروابط الأسرية",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "parental-burnout": {
+      "keyword": "الإجهاد الأبوي",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "in-laws-boundaries": {
+      "keyword": "الحدود مع أهل الزوج",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "divorce-psychological-impact": {
+      "keyword": "الأثر النفسي للطلاق",
+      "intent": "Informational",
+      "segment": "الإرشاد الأسري والتربية",
+      "status": "planned"
+    },
+    "child-anxiety": {
+      "keyword": "القلق عند الأطفال",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "published"
+    },
+    "child-tantrums": {
+      "keyword": "نوبات الغضب عند الأطفال",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "published"
+    },
+    "child-fears": {
+      "keyword": "الخوف عند الأطفال",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "published"
+    },
+    "school-bullying": {
+      "keyword": "التنمر المدرسي",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "child-self-confidence": {
+      "keyword": "الثقة بالنفس عند الطفل",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "child-stubbornness": {
+      "keyword": "العناد عند الأطفال",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "adolescence-psychological-changes": {
+      "keyword": "المراهقة والتغيرات النفسية",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "handling-stubborn-teen": {
+      "keyword": "التعامل مع المراهق العنيد",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "gaming-addiction": {
+      "keyword": "إدمان الألعاب الإلكترونية",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "screen-time-kids": {
+      "keyword": "الهاتف وتأثيره على الأطفال",
+      "intent": "Informational",
+      "segment": "الأطفال والمراهقون",
+      "status": "planned"
+    },
+    "child-psychological-consultation": {
+      "keyword": "استشارة نفسية للأطفال",
+      "intent": "Commercial",
+      "segment": "الأطفال والمراهقون",
+      "status": "published"
+    },
+    "teen-counseling": {
+      "keyword": "استشارة نفسية للمراهقين",
+      "intent": "Commercial",
+      "segment": "الأطفال والمراهقون",
+      "status": "published"
+    },
+    "sleep-and-mental-health": {
+      "keyword": "النوم والصحة النفسية",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "published"
+    },
+    "mindfulness-daily-practice": {
+      "keyword": "اليقظة الذهنية",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "published"
+    },
+    "digital-balance-and-mental-health": {
+      "keyword": "السوشيال ميديا والصحة النفسية",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "published"
+    },
+    "insomnia": {
+      "keyword": "الأرق",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "self-confidence": {
+      "keyword": "الثقة بالنفس",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "self-esteem": {
+      "keyword": "تقدير الذات",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "emotional-intelligence": {
+      "keyword": "الذكاء العاطفي",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "positive-thinking": {
+      "keyword": "التفكير الإيجابي",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "procrastination": {
+      "keyword": "التسويف",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "published"
+    },
+    "meditation-for-beginners": {
+      "keyword": "التأمل للمبتدئين",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "published"
+    },
+    "exercise-and-mental-health": {
+      "keyword": "الرياضة والصحة النفسية",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "published"
+    },
+    "gratitude-practice": {
+      "keyword": "الامتنان",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "perfectionism": {
+      "keyword": "الكمالية",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "stop-self-blame": {
+      "keyword": "جلد الذات",
+      "intent": "Informational",
+      "segment": "تطوير الذات والعادات الصحية",
+      "status": "planned"
+    },
+    "online-psychological-consultation": {
+      "keyword": "استشارة نفسية أونلاين",
+      "intent": "Commercial",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "online-therapy": {
+      "keyword": "العلاج النفسي عن بعد",
+      "intent": "Commercial",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "is-online-therapy-effective": {
+      "keyword": "هل العلاج النفسي أونلاين فعال",
+      "intent": "Informational",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "prepare-online-session": {
+      "keyword": "التحضير لجلسة نفسية أونلاين",
+      "intent": "Informational",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "book-psychological-consultation": {
+      "keyword": "حجز استشارة نفسية",
+      "intent": "Transactional",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "published"
+    },
+    "book-session-with-psychologist": {
+      "keyword": "حجز جلسة مع أخصائي نفسي",
+      "intent": "Transactional",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "merged",
+      "mergedInto": "book-psychological-consultation"
+    },
+    "intro-consultation-session": {
+      "keyword": "جلسة استشارة تعريفية",
+      "intent": "Commercial",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "published"
+    },
+    "about-lahazat-moments": {
+      "keyword": "لحظات نفسية",
+      "intent": "Navigational",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "arabic-speaking-psychologist-online": {
+      "keyword": "أخصائي نفسي عربي أونلاين",
+      "intent": "Commercial",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "psychological-consultation-expats": {
+      "keyword": "استشارة نفسية للمغتربين",
+      "intent": "Commercial",
+      "segment": "الجلسات أونلاين والحجز",
+      "status": "planned"
+    },
+    "mental-health-myths": {
+      "keyword": "خرافات الصحة النفسية",
+      "intent": "Informational",
+      "segment": "التوعية بالصحة النفسية",
+      "status": "planned"
+    },
+    "signs-good-mental-health": {
+      "keyword": "علامات الصحة النفسية الجيدة",
+      "intent": "Informational",
+      "segment": "التوعية بالصحة النفسية",
+      "status": "planned"
+    },
+    "world-mental-health-day": {
+      "keyword": "اليوم العالمي للصحة النفسية",
+      "intent": "Informational",
+      "segment": "التوعية بالصحة النفسية",
+      "status": "planned"
+    },
+    "therapy-stigma": {
+      "keyword": "وصمة العلاج النفسي",
+      "intent": "Informational",
+      "segment": "التوعية بالصحة النفسية",
+      "status": "planned"
+    }
+  }
+}
