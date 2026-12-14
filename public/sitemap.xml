@@ -52,4 +52,10 @@
         <priority>0.8</priority>
     </url>
 
+    <url>
+        <loc>https://lahazatmoments.vercel.app/editorial-policy</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
 </urlset>

@@ -1,6 +1,6 @@
 // src/pages/ArticleDetail.jsx
 import {useMemo} from 'react'
-import {useParams, Link} from 'react-router-dom'
+import {useParams, Link, useNavigate} from 'react-router-dom'
 import {Helmet} from 'react-helmet-async'
 import {useTranslation} from 'react-i18next'
 import DOMPurify from 'dompurify'
@@ -10,6 +10,8 @@ import {
   Clock3,
   UserRound,
   CalendarDays,
+  ShieldCheck,
+  ListOrdered,
 } from 'lucide-react'
 
 import Container from '../components/ui/Container'
@@ -22,6 +24,12 @@ import ROUTES from '../constants/routes'
 import articlesRegistry from '../data/articlesRegistry'
 import siteConfig from '../config/siteConfig'
 import useArticleCards from '../hooks/useArticleCards'
+import {
+  addHeadingIds,
+  buildArticleGraph,
+  DISCLAIMER_AR,
+  EDITORIAL_POLICY_PATH,
+} from '../../shared/articleSeo.js'
 
 import '../styles/article-content.css'
 
@@ -36,6 +44,7 @@ export default function ArticleDetail() {
   const {slug} = useParams()
   const {t, i18n} = useTranslation('resources')
   const {cards, cms, loading, isAr} = useArticleCards()
+  const navigate = useNavigate()
 
   const cmsEntry = cms.find((item) => item.slug === slug)
   const legacyEntry = articlesRegistry.find((item) => item.slug === slug)
@@ -48,10 +57,25 @@ export default function ArticleDetail() {
       : ''
 
   // Clean HTML coming from the CMS. The server already sanitizes it; this is a second layer.
-  const cmsHtml = useMemo(
-    () => (cmsEntry ? DOMPurify.sanitize(pick('content')) : ''),
+  // Headings get ids here so the table of contents and #section links work.
+  const cmsParsed = useMemo(
+    () =>
+      cmsEntry
+        ? addHeadingIds(DOMPurify.sanitize(pick('content')))
+        : {html: '', toc: []},
     [cmsEntry, isAr],
   )
+  const cmsHtml = cmsParsed.html
+
+  // Internal links inside the article body navigate without a full page reload.
+  const handleArticleClick = (event) => {
+    const link = event.target.closest && event.target.closest('a')
+    const href = link && link.getAttribute('href')
+    if (!href || !/^\/(?!\/)/.test(href)) return
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+    event.preventDefault()
+    navigate(href)
+  }
 
   if (!cmsEntry && !legacyEntry) {
     // Wait for /articles.json before deciding the article does not exist.
@@ -113,6 +137,8 @@ export default function ArticleDetail() {
       publishedAt: cmsEntry.published_at,
       modifiedAt: cmsEntry.updated_at || cmsEntry.published_at,
       html: cmsHtml,
+      toc: cmsParsed.toc,
+      raw: cmsEntry,
       blocks: null,
     }
   } else {
@@ -134,6 +160,8 @@ export default function ArticleDetail() {
       publishedAt: legacyEntry.publishedAt,
       modifiedAt: legacyEntry.publishedAt,
       html: '',
+      toc: [],
+      raw: {},
       blocks: t(`articles.${key}.content`, {returnObjects: true}),
     }
   }
@@ -141,7 +169,15 @@ export default function ArticleDetail() {
   const canonicalUrl = `${siteConfig.company.website}/resources/${slug}`
   const imageUrl = absoluteUrl(view.image)
   const locale = i18n.language === 'ar' ? 'ar_EG' : 'en_US'
-  const relatedArticles = cards.filter((item) => item.slug !== slug).slice(0, 2)
+  const preferred = (view.raw.related || [])
+    .map((relatedSlug) => cards.find((item) => item.slug === relatedSlug))
+    .filter(Boolean)
+  // Articles that carry their own "related articles" list inside the body don't need the card section twice.
+  const relatedArticles = preferred.length
+    ? []
+    : cards.filter((item) => item.slug !== slug).slice(0, 2)
+  const reviewedBy = view.raw.reviewed_by
+  const sources = Array.isArray(view.raw.sources) ? view.raw.sources : []
 
   return (
     <>
@@ -173,50 +209,26 @@ export default function ArticleDetail() {
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': 'Article',
-                headline: view.title,
-                description: view.seoDescription,
-                image: [imageUrl],
-                inLanguage: isAr ? 'ar' : 'en',
-                author: {'@type': 'Person', name: view.author},
-                datePublished: view.publishedAt,
-                dateModified: view.modifiedAt,
-                mainEntityOfPage: {'@type': 'WebPage', '@id': canonicalUrl},
-                publisher: {
-                  '@type': 'Organization',
-                  name: siteConfig.company.name,
-                  url: siteConfig.company.website,
-                },
+          {JSON.stringify(
+            buildArticleGraph({
+              article: {
+                ...view.raw,
+                author: view.author,
+                category: view.category,
+                published_at: view.publishedAt,
+                updated_at: view.modifiedAt,
               },
-              {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                  {
-                    '@type': 'ListItem',
-                    position: 1,
-                    name: isAr ? 'الرئيسية' : 'Home',
-                    item: `${siteConfig.company.website}/`,
-                  },
-                  {
-                    '@type': 'ListItem',
-                    position: 2,
-                    name: isAr ? 'المقالات' : 'Articles',
-                    item: `${siteConfig.company.website}/resources`,
-                  },
-                  {
-                    '@type': 'ListItem',
-                    position: 3,
-                    name: view.title,
-                    item: canonicalUrl,
-                  },
-                ],
-              },
-            ],
-          })}
+              url: canonicalUrl,
+              site: siteConfig.company.website,
+              orgName: siteConfig.company.name,
+              title: view.title,
+              description: view.seoDescription,
+              image: imageUrl,
+              lang: isAr ? 'ar' : 'en',
+              homeLabel: isAr ? 'الرئيسية' : 'Home',
+              listLabel: isAr ? 'المقالات' : 'Articles',
+            }),
+          )}
         </script>
       </Helmet>
 
@@ -256,6 +268,16 @@ export default function ArticleDetail() {
                 <Clock3 size={16} className="text-primary" />
                 <span>{view.readTime}</span>
               </div>
+
+              {reviewedBy && (
+                <div className="flex items-center gap-2">
+                  <ShieldCheck size={16} className="text-primary" />
+                  <span>
+                    {isAr ? 'راجعه: ' : 'Reviewed by: '}
+                    {reviewedBy}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </Container>
@@ -277,9 +299,31 @@ export default function ArticleDetail() {
               </div>
             )}
 
+            {view.toc.length >= 3 && (
+              <nav
+                aria-label={isAr ? 'محتويات المقال' : 'Table of contents'}
+                className="mt-8 rounded-2xl border border-border bg-surface-alt p-5"
+              >
+                <p className="flex items-center gap-2 font-bold text-content">
+                  <ListOrdered size={18} className="text-primary" />
+                  {isAr ? 'محتويات المقال' : 'In this article'}
+                </p>
+                <ol className="mt-3 list-decimal space-y-1 ps-6 text-sm text-content-muted">
+                  {view.toc.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`} className="hover:text-primary hover:underline">
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+
             {view.html ? (
               <article
                 className="article-content mt-8"
+                onClick={handleArticleClick}
                 dangerouslySetInnerHTML={{__html: view.html}}
               />
             ) : (
@@ -320,6 +364,40 @@ export default function ArticleDetail() {
                     )
                   })}
               </article>
+            )}
+
+            {cmsEntry && (
+              <aside className="mt-10 rounded-2xl border border-border bg-surface-alt p-5 text-sm leading-7 text-content-muted">
+                <p>
+                  <strong className="text-content">{isAr ? 'تنبيه: ' : 'Notice: '}</strong>
+                  {DISCLAIMER_AR}{' '}
+                  <Link to={EDITORIAL_POLICY_PATH} className="text-primary underline">
+                    {isAr ? 'سياسة المحتوى والمراجعة' : 'Editorial policy'}
+                  </Link>
+                </p>
+              </aside>
+            )}
+
+            {sources.length > 0 && (
+              <section className="mt-8">
+                <h2 className="text-lg font-bold text-content">
+                  {isAr ? 'مصادر للاستزادة' : 'Further reading'}
+                </h2>
+                <ul className="mt-3 list-disc space-y-1 ps-6 text-sm text-content-muted">
+                  {sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary underline"
+                      >
+                        {source.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
           </div>
         </Container>

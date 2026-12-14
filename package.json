@@ -8,10 +8,12 @@
     "lint:types": "tsc",
     "lint:quality": "eslint --ignore-path .gitignore .",
     "dev": "vite",
-    "prebuild": "node scripts/fetch-articles.mjs",
+    "prebuild": "node scripts/fetch-articles.mjs && node scripts/check-seo.mjs",
     "build": "tsc && vite build",
     "postbuild": "node scripts/prerender-articles.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:check": "node scripts/fetch-articles.mjs && node scripts/check-seo.mjs",
+    "seo:check:strict": "node scripts/fetch-articles.mjs && node scripts/check-seo.mjs --strict"
   },
   "dependencies": {
     "@tiptap/core": "^2",

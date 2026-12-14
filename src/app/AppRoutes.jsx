@@ -17,6 +17,7 @@ const ArticleDetail = lazy(() => import('../pages/ArticleDetail'))
 const FAQ = lazy(() => import('../pages/FAQ'))
 const Contact = lazy(() => import('../pages/Contact'))
 const BookConsultation = lazy(() => import('../pages/BookConsultation'))
+const EditorialPolicy = lazy(() => import('../pages/EditorialPolicy'))
 const NotFound = lazy(() => import('../pages/NotFound'))
 
 // Admin area (code-split so the editor is never downloaded by normal visitors)
@@ -52,6 +53,10 @@ export default function AppRoutes() {
         <Route path={ROUTES.FAQ} element={page(FAQ)} />
         <Route path={ROUTES.BOOK} element={page(BookConsultation)} />
         <Route path={ROUTES.CONTACT} element={page(Contact)} />
+        <Route
+          path={ROUTES.EDITORIAL_POLICY}
+          element={page(EditorialPolicy)}
+        />
         <Route path="*" element={page(NotFound)} />
       </Route>
     </Routes>

@@ -9,6 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { sanitizeArticleHtml, htmlToText } from '../shared/articleSchema.js'
+import { addHeadingIds, buildArticleGraph, DISCLAIMER_AR, EDITORIAL_POLICY_PATH } from '../shared/articleSeo.js'
 
 const DIST = path.resolve('dist')
 const SRC = path.resolve('src')
@@ -80,6 +81,7 @@ function cmsArticles() {
     html: sanitizeArticleHtml(a.content_ar),
     published: a.published_at,
     modified: a.updated_at || a.published_at,
+    raw: a, // optional SEO / E-E-A-T fields (faq, sources, reviewer, related…)
   }))
 }
 
@@ -114,40 +116,46 @@ function render(a) {
     `<meta name="twitter:title" content="${esc(a.title)}" data-rh="true" />`,
     `<meta name="twitter:description" content="${esc(description)}" data-rh="true" />`,
     `<meta name="twitter:image" content="${esc(image)}" data-rh="true" />`,
-    `<script type="application/ld+json" data-rh="true">${jsonLd({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          headline: a.heading || a.title,
-          description,
-          image: [image],
-          inLanguage: 'ar',
-          author: { '@type': 'Person', name: a.author || siteConfig.company.name },
-          datePublished: a.published || undefined,
-          dateModified: a.modified || undefined,
-          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-          publisher: { '@type': 'Organization', name: siteConfig.company.name, url: SITE },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE}/` },
-            { '@type': 'ListItem', position: 2, name: 'المقالات', item: `${SITE}/resources` },
-            { '@type': 'ListItem', position: 3, name: a.heading || a.title, item: url },
-          ],
-        },
-      ],
-    })}</script>`,
+    `<script type="application/ld+json" data-rh="true">${jsonLd(
+      buildArticleGraph({
+        article: { ...(a.raw || {}), author: a.author, category: a.category, published_at: a.published, updated_at: a.modified },
+        url,
+        site: SITE,
+        orgName: siteConfig.company.name,
+        title: a.heading || a.title,
+        description,
+        image,
+      }),
+    )}</script>`,
   ]
     .filter(Boolean)
     .join('\n    ')
 
+  const raw = a.raw || {}
+  const { html: contentHtml, toc } = addHeadingIds(a.html)
+  const tocHtml =
+    toc.length >= 3
+      ? `<nav aria-label="محتويات المقال"><strong>محتويات المقال</strong><ol>${toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>`
+      : ''
+  const reviewHtml = raw.reviewed_by
+    ? `<p>راجعه: ${esc(raw.reviewed_by)}${raw.reviewed_at ? ` — <time datetime="${esc(raw.reviewed_at)}">${esc(raw.reviewed_at.slice(0, 10))}</time>` : ''}</p>`
+    : ''
+  const sourcesHtml =
+    Array.isArray(raw.sources) && raw.sources.length
+      ? `<section><h2>مصادر للاستزادة</h2><ul>${raw.sources.map((x) => `<li><a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a></li>`).join('')}</ul></section>`
+      : ''
+  const extras = raw.slug || raw.keyword
+    ? `<aside><p><strong>تنبيه:</strong> ${esc(DISCLAIMER_AR)} <a href="${EDITORIAL_POLICY_PATH}">سياسة المحتوى والمراجعة</a></p></aside>${sourcesHtml}`
+    : ''
+
   const body = `<article style="max-width:46rem;margin:0 auto;padding:6rem 1rem 2rem;font-family:system-ui,sans-serif;line-height:1.9">
       <h1>${esc(a.heading || a.title)}</h1>
-      <p>${esc(a.author)}${a.category ? ' · ' + esc(a.category) : ''}</p>
-      ${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" style="max-width:100%;height:auto" />` : ''}
-      ${a.html}
+      <p>${esc(a.author)}${a.category ? ' · ' + esc(a.category) : ''}${a.published ? ` · <time datetime="${esc(a.published)}">${esc(a.published.slice(0, 10))}</time>` : ''}</p>
+      ${reviewHtml}
+      ${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" width="1200" height="630" style="max-width:100%;height:auto" />` : ''}
+      ${tocHtml}
+      ${contentHtml}
+      ${extras}
     </article>`
 
   return template
@@ -170,6 +178,7 @@ const sitemapPath = path.join(DIST, 'sitemap.xml')
 if (fs.existsSync(sitemapPath)) {
   let xml = fs.readFileSync(sitemapPath, 'utf8')
   const entries = articles
+    .filter((a) => !xml.includes(`<loc>${SITE}/resources/${a.slug}</loc>`)) // never duplicate a URL already listed
     .map((a) => {
       const lastmod = (a.modified || a.published || '').slice(0, 10)
       return `    <url>\n        <loc>${esc(`${SITE}/resources/${a.slug}`)}</loc>${lastmod ? `\n        <lastmod>${lastmod}</lastmod>` : ''}\n        <changefreq>monthly</changefreq>\n        <priority>0.7</priority>\n    </url>`
@@ -179,3 +188,29 @@ if (fs.existsSync(sitemapPath)) {
   fs.writeFileSync(sitemapPath, xml)
   console.log('[seo] sitemap.xml updated')
 }
+
+// ---------- llms.txt (plain-language map of the site for AI assistants and answer engines) ----------
+
+const clusters = new Map()
+for (const a of articles) {
+  const key = (a.raw && a.raw.category_ar) || a.category || 'مقالات'
+  if (!clusters.has(key)) clusters.set(key, [])
+  clusters.get(key).push(a)
+}
+const llms = [
+  `# ${siteConfig.company.name} — لحظات نفسية`,
+  '',
+  '> منصة عربية للاستشارات والتوعية بالصحة النفسية. المقالات للتوعية العامة ولا تُغني عن تقييم أو علاج من مختص مؤهل.',
+  '',
+  `- سياسة المحتوى والمراجعة: ${SITE}${EDITORIAL_POLICY_PATH}`,
+  `- الخدمات: ${SITE}/services`,
+  `- حجز استشارة: ${SITE}/book-consultation`,
+  '',
+  ...[...clusters.entries()].flatMap(([name, list]) => [
+    `## ${name}`,
+    ...list.map((a) => `- [${a.heading || a.title}](${SITE}/resources/${a.slug}): ${a.description || ''}`),
+    '',
+  ]),
+].join('\n')
+fs.writeFileSync(path.join(DIST, 'llms.txt'), llms)
+console.log('[seo] llms.txt written')

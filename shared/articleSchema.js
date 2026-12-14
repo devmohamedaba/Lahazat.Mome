@@ -203,6 +203,25 @@ export function validateArticleInput(input) {
 
 // ---------- Public shape (what the website is allowed to see) ----------
 
+// Optional SEO / E-E-A-T fields. Rows coming from the Google Sheet simply don't have them (they default to empty).
+const str = (value, max) => clean(value, max)
+const strList = (value, max, limit) =>
+  (Array.isArray(value) ? value : []).map((item) => str(item, max)).filter(Boolean).slice(0, limit)
+
+function safeSources(value) {
+  return (Array.isArray(value) ? value : [])
+    .map((item) => ({ title: str(item && item.title, 160), url: str(item && item.url, 400), org: str(item && item.org, 40) }))
+    .filter((item) => item.title && /^https:\/\//i.test(item.url))
+    .slice(0, 8)
+}
+
+function safeFaq(value) {
+  return (Array.isArray(value) ? value : [])
+    .map((item) => ({ q: str(item && item.q, 200), a: str(item && item.a, 800) }))
+    .filter((item) => item.q && item.a)
+    .slice(0, 10)
+}
+
 export function toPublicArticle(row) {
   const a = row || {}
   const contentAr = sanitizeArticleHtml(a.content_ar)
@@ -228,5 +247,17 @@ export function toPublicArticle(row) {
     published_at: String(a.published_at || ''),
     updated_at: String(a.updated_at || ''),
     read_minutes: estimateReadMinutes(contentAr || contentEn),
+    // --- SEO / E-E-A-T extras (optional) ---
+    keyword: str(a.keyword, 120),
+    intent: str(a.intent, 20),
+    cluster: str(a.cluster, 40),
+    is_pillar: a.is_pillar === true,
+    related: strList(a.related, LIMITS.slug, 12).filter(isValidSlug),
+    related_keywords: strList(a.related_keywords, 80, 10),
+    faq: safeFaq(a.faq),
+    cta_page: /^\/(?!\/)/.test(String(a.cta_page || '')) ? str(a.cta_page, 120) : '',
+    reviewed_by: str(a.reviewed_by, LIMITS.author),
+    reviewed_at: str(a.reviewed_at, 40),
+    sources: safeSources(a.sources),
   }
 }
