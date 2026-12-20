@@ -10,7 +10,7 @@
     "dev": "vite",
     "prebuild": "node scripts/fetch-articles.mjs && node scripts/check-seo.mjs",
     "build": "tsc && vite build",
-    "postbuild": "node scripts/prerender-articles.mjs",
+    "postbuild": "node scripts/prerender-articles.mjs && node scripts/prerender-pages.mjs",
     "preview": "vite preview",
     "seo:check": "node scripts/fetch-articles.mjs && node scripts/check-seo.mjs",
     "seo:check:strict": "node scripts/fetch-articles.mjs && node scripts/check-seo.mjs --strict"

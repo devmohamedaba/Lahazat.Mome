@@ -67,6 +67,7 @@ export default function BookConsultation() {
             />
           </div>
           <SectionTitle
+              as="h1"
             title={t('hero.title')}
             subtitle={t('hero.description')}
           />

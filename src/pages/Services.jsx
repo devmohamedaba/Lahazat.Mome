@@ -67,6 +67,7 @@ export default function Services() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <SectionTitle
+              as="h1"
               align="start"
               title={t('hero.title')}
               subtitle={t('hero.description')}
