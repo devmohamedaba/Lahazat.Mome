@@ -73,5 +73,9 @@
     "title": "Ready to Start Your Journey?",
     "description": "Book your first session now and take a step toward better mental health.",
     "button": "Book a Session"
+  },
+  "whatsapp": {
+    "contactTitle": "New message from the website",
+    "note": "WhatsApp will open with a ready message containing your details. Press send there to complete it."
   }
 }

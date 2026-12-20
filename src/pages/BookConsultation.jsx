@@ -5,6 +5,7 @@ import {useTranslation} from 'react-i18next'
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
 import ROUTES from '../constants/routes'
+import {openWhatsApp} from '../utils/whatsapp'
 import {
   User,
   Mail,
@@ -46,7 +47,16 @@ export default function BookConsultation() {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    console.log(formData)
+    openWhatsApp(t('whatsapp.bookingTitle'), [
+      [t('form.fullName'), formData.fullName],
+      [t('form.email'), formData.email],
+      [t('form.phone'), formData.phone],
+      [t('form.specialist'), formData.specialist],
+      [t('form.consultationType'), formData.consultationType],
+      [t('form.date'), formData.date],
+      [t('form.time'), formData.time],
+      [t('form.notes'), formData.notes],
+    ])
   }
 
   return (
@@ -258,7 +268,10 @@ export default function BookConsultation() {
             </div>
 
             {/* Submit */}
-            <div className="mt-8 flex justify-end">
+            <p className="mt-6 text-sm text-content-muted">
+              {t('whatsapp.note')}
+            </p>
+            <div className="mt-4 flex justify-end">
               <Button type="submit" size="lg">
                 {t('form.submit')}
               </Button>

@@ -1,6 +1,7 @@
 // src/pages/Contact.jsx
 import {Link} from 'react-router-dom'
 import ROUTES from '../constants/routes'
+import {openWhatsApp} from '../utils/whatsapp'
 import {Helmet} from 'react-helmet-async'
 import {useTranslation} from 'react-i18next'
 import {useState} from 'react'
@@ -43,7 +44,12 @@ export default function Contact() {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    console.log(formData)
+    openWhatsApp(t('whatsapp.contactTitle'), [
+      [t('form.fullName'), formData.fullName],
+      [t('form.email'), formData.email],
+      [t('form.subject'), formData.subject],
+      [t('form.message'), formData.message],
+    ])
   }
 
   return (
@@ -173,6 +179,10 @@ export default function Contact() {
                   icon={FileText}
                   required
                 />
+
+                <p className="text-sm text-content-muted">
+                  {t('whatsapp.note')}
+                </p>
 
                 <div className="flex justify-end">
                   <Button type="submit" size="lg">

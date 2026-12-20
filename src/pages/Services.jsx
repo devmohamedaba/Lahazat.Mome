@@ -196,37 +196,6 @@ export default function Services() {
         </Container>
       </Section>
 
-      {/* Statistics */}
-      <Section className="bg-primary text-white">
-        <Container>
-          <div className="grid gap-8 text-center md:grid-cols-4">
-            <div>
-              <h2 className="text-4xl font-bold">500+</h2>
-              <p className="mt-3 text-white/80">{t('statistics.clients')}</p>
-            </div>
-
-            <div>
-              <h2 className="text-4xl font-bold">20+</h2>
-              <p className="mt-3 text-white/80">
-                {t('statistics.specialists')}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-4xl font-bold">98%</h2>
-              <p className="mt-3 text-white/80">
-                {t('statistics.satisfaction')}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-4xl font-bold">24/7</h2>
-              <p className="mt-3 text-white/80">{t('statistics.support')}</p>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
       {/* Booking CTA */}
       <Section>
         <Container>
