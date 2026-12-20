@@ -175,46 +175,6 @@ export default function Specialists() {
         </Container>
       </Section>
 
-      {/* Team Statistics */}
-      <Section>
-        <Container>
-          <SectionTitle
-            title={t('statistics.title')}
-            subtitle={t('statistics.subtitle')}
-          />
-
-          <div className="grid gap-8 text-center md:grid-cols-4">
-            <Card className="p-8">
-              <h2 className="text-4xl font-bold text-primary">20+</h2>
-              <p className="mt-3 text-content-muted">
-                {t('statistics.specialists')}
-              </p>
-            </Card>
-
-            <Card className="p-8">
-              <h2 className="text-4xl font-bold text-primary">500+</h2>
-              <p className="mt-3 text-content-muted">
-                {t('statistics.sessions')}
-              </p>
-            </Card>
-
-            <Card className="p-8">
-              <h2 className="text-4xl font-bold text-primary">98%</h2>
-              <p className="mt-3 text-content-muted">
-                {t('statistics.satisfaction')}
-              </p>
-            </Card>
-
-            <Card className="p-8">
-              <h2 className="text-4xl font-bold text-primary">24/7</h2>
-              <p className="mt-3 text-content-muted">
-                {t('statistics.support')}
-              </p>
-            </Card>
-          </div>
-        </Container>
-      </Section>
-
       {/* Call To Action */}
       <Section className="bg-primary">
         <Container>

@@ -69,5 +69,9 @@
         "description": "Receive professional support from your specialist."
       }
     ]
+  },
+  "whatsapp": {
+    "bookingTitle": "Consultation booking request",
+    "note": "WhatsApp will open with a ready message containing your details. Press send there to complete your request."
   }
 }
