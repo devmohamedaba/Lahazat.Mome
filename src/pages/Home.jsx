@@ -46,8 +46,11 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>{siteConfig.seo.title}</title>
-        <meta name="description" content={siteConfig.seo.description} />
+        <title>{`${siteConfig.company.name} | لحظات نفسية — استشارات وصحة نفسية`}</title>
+        <meta
+          name="description"
+          content="منصة عربية تجمعك بأخصائيين نفسيين لتقديم استشارات ودعم نفسي إنساني، مع مقالات موثوقة تساعدك على فهم نفسك."
+        />
         <meta name="keywords" content={siteConfig.seo.keywords.join(', ')} />
       </Helmet>
 

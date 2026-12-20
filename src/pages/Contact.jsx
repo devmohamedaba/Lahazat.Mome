@@ -64,6 +64,7 @@ export default function Contact() {
             />
           </div>
           <SectionTitle
+              as="h1"
             title={t('hero.title')}
             subtitle={t('hero.description')}
           />

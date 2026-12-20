@@ -3,6 +3,8 @@
 import {Helmet} from 'react-helmet-async'
 import {useTranslation} from 'react-i18next'
 import {useState} from 'react'
+import {Link} from 'react-router-dom'
+import ROUTES from '../constants/routes'
 import {
   User,
   Mail,
@@ -65,6 +67,7 @@ export default function BookConsultation() {
             />
           </div>
           <SectionTitle
+              as="h1"
             title={t('hero.title')}
             subtitle={t('hero.description')}
           />
@@ -243,7 +246,14 @@ export default function BookConsultation() {
                 htmlFor="privacy"
                 className="text-sm leading-6 text-content-muted"
               >
-                {t('form.privacyAgreement')}
+                {t('form.privacyAgreement')}{' '}
+                <Link to={ROUTES.PRIVACY} className="text-primary underline">
+                  {t('form.privacyLink')}
+                </Link>{' '}
+                ·{' '}
+                <Link to={ROUTES.TERMS} className="text-primary underline">
+                  {t('form.termsLink')}
+                </Link>
               </label>
             </div>
 

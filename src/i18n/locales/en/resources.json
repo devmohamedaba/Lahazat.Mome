@@ -44,10 +44,8 @@
   },
 
   "statistics": {
-    "articles": "Articles",
-    "guides": "Guides",
-    "readers": "Readers Helped",
-    "updated": "Content Updates"
+    "articles": "Published articles",
+    "topics": "Main topics"
   },
 
   "cta": {

@@ -73,6 +73,7 @@ export default function Specialists() {
       <Section className="bg-gradient-to-b from-primary/5 to-surface pb-20 pt-32">
         <Container>
           <SectionTitle
+              as="h1"
             title={t('hero.title')}
             subtitle={t('hero.description')}
           />

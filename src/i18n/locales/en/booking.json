@@ -23,6 +23,8 @@
     "time": "Time",
     "notes": "Additional Notes",
     "privacyAgreement": "I agree to the privacy policy and platform terms of use.",
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Use",
     "submit": "Confirm Booking",
 
     "placeholders": {

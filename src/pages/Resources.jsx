@@ -17,6 +17,10 @@ export default function Resources() {
   const {t} = useTranslation('resources')
 
   const {cards: articles} = useArticleCards()
+  // Real numbers only: how many articles are published and how many distinct topics they cover.
+  const topicsCount = new Set(
+    articles.map((article) => article.category).filter(Boolean),
+  ).size
 
   return (
     <>
@@ -28,6 +32,7 @@ export default function Resources() {
       <Section className="bg-gradient-to-b from-primary/5 to-surface pb-20 pt-32">
         <Container>
           <SectionTitle
+              as="h1"
             title={t('hero.title')}
             subtitle={t('hero.description')}
           />
@@ -154,25 +159,15 @@ export default function Resources() {
       {/* Library Statistics */}
       <Section className="bg-primary text-white">
         <Container>
-          <div className="grid gap-8 text-center md:grid-cols-4">
+          <div className="mx-auto grid max-w-2xl gap-8 text-center md:grid-cols-2">
             <div>
-              <h2 className="text-4xl font-bold">100+</h2>
+              <h2 className="text-4xl font-bold">{articles.length}</h2>
               <p className="mt-3 text-white/80">{t('statistics.articles')}</p>
             </div>
 
             <div>
-              <h2 className="text-4xl font-bold">25+</h2>
-              <p className="mt-3 text-white/80">{t('statistics.guides')}</p>
-            </div>
-
-            <div>
-              <h2 className="text-4xl font-bold">15K+</h2>
-              <p className="mt-3 text-white/80">{t('statistics.readers')}</p>
-            </div>
-
-            <div>
-              <h2 className="text-4xl font-bold">Weekly</h2>
-              <p className="mt-3 text-white/80">{t('statistics.updated')}</p>
+              <h2 className="text-4xl font-bold">{topicsCount}</h2>
+              <p className="mt-3 text-white/80">{t('statistics.topics')}</p>
             </div>
           </div>
         </Container>

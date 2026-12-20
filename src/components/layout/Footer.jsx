@@ -108,6 +108,17 @@ export default function Footer() {
       <div className="border-t border-white/10 px-4 py-5 text-center text-sm text-content-inverse-muted">
         © {new Date().getFullYear()} {t('brand.name')}. {t('footer.copyright')}{' '}
         By:Dev.Mohamed Abayazid
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <Link to={ROUTES.PRIVACY} className="hover:text-content-inverse">
+            {t('footer.privacy')}
+          </Link>
+          <Link to={ROUTES.TERMS} className="hover:text-content-inverse">
+            {t('footer.terms')}
+          </Link>
+          <Link to={ROUTES.EDITORIAL_POLICY} className="hover:text-content-inverse">
+            {t('footer.editorial')}
+          </Link>
+        </div>
       </div>
     </footer>
   )
